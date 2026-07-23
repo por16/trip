@@ -1,7 +1,7 @@
 [
   {
     "title": "Британника",
-    "picture": "/images/food3.jpg",
+    "picture": "./images/food3.jpg",
     "type": "Бар",
     "link": "https://www.zdradovsky.ru/pub/britannica/",
     "placement": "Улица Карла Маркса, 18",
@@ -10,7 +10,7 @@
   {
     "title": "Крендель",
     "type": "Кофейня",
-    "picture": "/images/food2.jpg",
+    "picture": "./images/food2.jpg",
     "link": "https://konditerskaja-pekarnja-krendel.clients.site/#services",
     "placement": "Улица Чкалова, 1а",
     "description": "Это то самое место, где мы постоянно хотели позавтракать, но всё никак не получалось. Можем наконец-то это сделать."
@@ -18,7 +18,7 @@
   {
     "title": "Менуа",
     "type": "Ресторан",
-    "picture": "/images/food1.jpg",
+    "picture": "./images/food1.jpg",
     "link": "https://menuarest.ru/",
     "placement": "Клиническая улица, 77",
     "description": "Ну это твоё любимое место и его нет смысла особо описывать — ты и так знаешь, почему мы туда идём."
@@ -26,7 +26,7 @@
   {
     "title": "Папаша Беппе",
     "type": "Пиццерия",
-    "picture": "/images/food4.jpg",
+    "picture": "./images/food4.jpg",
     "link": "https://pabeppe.ru/",
     "placement": "Ленинский проспект, 20-26",
     "description": "Если захочется пиццы, можно вместо додо сходить сюда. Просто хорошая, вкусная пицца, после которой у нас точно не должен болеть живот"
@@ -34,7 +34,7 @@
   {
     "title": "Хмель",
     "type": "Ресторан",
-    "picture": "/images/food5.jpg",
+    "picture": "./images/food5.jpg",
     "link": "https://restoranhmel.ru/",
     "placement": "Площадь победы, 10",
     "description": "Одно из самых прикольных по антуражу мест, как по мне, красивый вид, большое меню (преимущественно мясное + много русской кухни), и очень прикольный сервис. Обязательно надо сходить, ничего не знаю!!"
@@ -42,7 +42,7 @@
   {
     "title": "Тетка Фишер",
     "type": "Ресторан",
-    "picture": "/images/food6.jpg",
+    "picture": "./images/food6.jpg",
     "link": "https://tetkafisher.ru/",
     "placement": "Улица Шевченко, 11а",
     "description": "Классическое место, ради интереса можно глянуть"
@@ -50,7 +50,7 @@
   {
     "title": "Кавказ",
     "type": "Ресторан",
-    "picture": "/images/food7.jpg",
+    "picture": "./images/food7.jpg",
     "link": "https://kavkazrest.com/",
     "placement": "Площадь победы, 1",
     "description": "Еще одно популярное место с грузинской кухней, можно затестить"
@@ -58,7 +58,7 @@
   {
     "title": "Брикас",
     "type": "Ресторан",
-    "picture": "/images/food8.jpg",
+    "picture": "./images/food8.jpg",
     "link": "https://brikas.ru/",
     "placement": "Театральная улица, 30",
     "description": "Мы там были в прошлом году, и вроде как тебе понравилось) Мне тоже нравиться это место, оно очень атмосферное, у них большой выбор и вкусно"
@@ -66,7 +66,7 @@
   {
     "title": "Дома",
     "type": "Домашняя кухня",
-    "picture": "/images/food9.jpg",
+    "picture": "./images/food9.jpg",
     "link": "https://sutochno.ru/front/searchapp/detail/1802942?type=city&id=312416&guests_adults=2&occupied=2027-02-05%3B2027-02-12&term=%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4&price_per=1&SW.lat=54.71777553292524&SW.lng=20.51662227611484&NE.lat=54.71970398892005&NE.lng=20.51880022983493",
     "placement": "Улица Сергеева, 43",
     "description": "Можно приготовить разные прикольные рецепты, которые мы обычно дома не готовим, без аэрогриля"
