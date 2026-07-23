@@ -15,7 +15,7 @@ const error = ref<string | null>(null)
 
 const fetchCalendar = async () => {
   try {
-    const response = await fetch('/calendar.json')
+    const response = await fetch('./calendar.json')
     if (!response.ok) {
       throw new Error(`Ошибка HTTP: ${response.status}`)
     }

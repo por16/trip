@@ -22,7 +22,7 @@ const error = ref<string | null>(null)
 
 const fetchFood = async () => {
   try {
-    const response = await fetch('/food.json')
+    const response = await fetch('./food.json')
     if (!response.ok) {
       throw new Error(`Ошибка HTTP: ${response.status}`)
     }

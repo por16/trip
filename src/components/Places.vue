@@ -18,7 +18,7 @@ const error = ref<string | null>(null)
 
 const fetchPlaces = async () => {
   try {
-    const response = await fetch('/places.json')
+    const response = await fetch('./places.json')
     if (!response.ok) {
       throw new Error(`Ошибка HTTP: ${response.status}`)
     }

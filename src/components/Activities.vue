@@ -12,7 +12,7 @@ const error = ref<string | null>(null)
 
 const fetchActivities = async () => {
   try {
-    const response = await fetch('/activities.json')
+    const response = await fetch('./activities.json')
     if (!response.ok) {
       throw new Error(`Ошибка HTTP: ${response.status}`)
     }
