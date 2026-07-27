@@ -1,7 +1,6 @@
 <script lang="ts" setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, inject } from 'vue'
 import { load } from '@2gis/mapgl'
-import PlaceModal from './PlaceModal.vue'
 
 const mapContainer = ref<HTMLElement | null>(null)
 
@@ -28,18 +27,7 @@ const fetchPlaces = async () => {
   }
 }
 
-const isModalOpen = ref(false)
-const selectedPlace = ref<Place | null>(null)
-
-const openModal = (place: Place) => {
-  selectedPlace.value = place
-  isModalOpen.value = true
-}
-
-const closeModal = () => {
-  isModalOpen.value = false
-  selectedPlace.value = null
-}
+const openModal = inject<(place: Place) => void>('openModal')
 
 onMounted(async () => {
   await fetchPlaces()
@@ -57,7 +45,9 @@ onMounted(async () => {
         coordinates: place.coordinates,
       })
       marker.on('click', () => {
-        openModal(place)
+        if (openModal) {
+          openModal(place)
+        }
       })
     })
   })
@@ -66,13 +56,39 @@ onMounted(async () => {
 
 <template>
   <section ref="mapContainer" class="map-container"></section>
-  <PlaceModal v-if="isModalOpen && selectedPlace" :place="selectedPlace" @close="closeModal" />
 </template>
 
 <style lang="scss">
 .map-container {
-  width: 70vw;
-  height: 100%;
+  margin: 20px 10px;
+  width: 300px;
+  height: 600px;
   border: 2px solid var(--color-1);
+  transform: translateX(4px);
+
+  @media (min-width: 480px) {
+    width: 400px;
+    height: 800px;
+  }
+
+  @media (min-width: 768px) {
+    width: 500px;
+    height: 1000px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 700px;
+    height: 1000px;
+  }
+
+  @media (min-width: 1440px) {
+    width: 1000px;
+    height: 500px;
+  }
+
+  @media (min-width: 1920px) {
+    width: 1400px;
+    height: 600px;
+  }
 }
 </style>

@@ -44,7 +44,7 @@ const emit = defineEmits<{
 .modal__wrapper {
   position: fixed;
   top: 0;
-  left: 0;
+  left: 0px;
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.6);
@@ -56,13 +56,21 @@ const emit = defineEmits<{
 
 .modal {
   position: relative;
-  width: 500px;
+  width: 300px;
   height: 500px;
   border-radius: 20px;
   overflow: hidden;
   box-shadow: var(--box-shadow);
   background-color: var(--color-3);
   border: 2px solid var(--color-3);
+
+  @media (min-width: 480px) {
+    width: 400px;
+  }
+
+  @media (min-width: 768px) {
+    width: 500px;
+  }
 }
 
 .modal__background {

@@ -82,19 +82,55 @@ import Icons from './Icons.vue'
 
 <style lang="scss">
 .greeting {
+  font-family: 'Inter', sans-serif;
+}
+
+.greeting__content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  font-family: 'Inter', sans-serif;
+
+  &--left,
+  &--right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &--right {
+    font-family: 'Cormorant Garamond';
+
+    & img {
+      width: 300px;
+      align-self: center;
+      border-radius: 20px;
+      box-shadow: 1px 1px 15px 3px rgba(197, 168, 130, 0.4);
+      margin-bottom: 40px;
+    }
+  }
+
+  @media (min-width: 480px) {
+    &--right {
+      & img {
+        width: 400px;
+      }
+    }
+  }
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+
+    &--right {
+      margin-left: 80px;
+    }
+  }
 }
 
 .greeting__header {
   font-family: 'Cormorant Garamond';
-  font-size: 40px;
+  font-size: 30px;
   color: var(--text-color-2);
   font-style: italic;
   margin-bottom: 20px;
-  margin-left: 10px;
 
   & span {
     &:first-child {
@@ -110,29 +146,9 @@ import Icons from './Icons.vue'
     border-radius: 1px;
     margin-bottom: 30px;
   }
-}
 
-.greeting__content {
-  display: flex;
-  flex-direction: row;
-
-  &--left,
-  &--right {
-    display: flex;
-    flex-direction: column;
-  }
-
-  &--right {
-    font-style: 'Cormorant Garamond';
-    margin-left: 80px;
-
-    & img {
-      width: 400px;
-      align-self: center;
-      border-radius: 20px;
-      box-shadow: 1px 1px 15px 3px rgba(197, 168, 130, 0.4);
-      margin-bottom: 40px;
-    }
+  @media (min-width: 678px) {
+    font-size: 40px;
   }
 }
 
@@ -141,7 +157,7 @@ import Icons from './Icons.vue'
   padding: 30px 20px;
   border-radius: 20px;
   box-shadow: 1px 1px 15px 3px rgba(197, 168, 130, 0.4);
-  max-width: 40vw;
+  width: 300px;
   color: var(--text-color-3);
   word-spacing: 3px;
   position: relative;
@@ -164,6 +180,27 @@ import Icons from './Icons.vue'
     right: 4px;
     color: rgb(224, 206, 184);
   }
+
+  @media (min-width: 480px) {
+    max-width: 400px;
+    width: 100%;
+  }
+
+  @media (min-width: 678px) {
+    max-width: 500px;
+    width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    max-width: 40vw;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 700px;
+  }
+  @media (min-width: 1440px) {
+    max-width: 1000px;
+  }
 }
 
 .greeting__article-right {
@@ -178,10 +215,15 @@ import Icons from './Icons.vue'
 }
 
 .greeting__cards {
-  max-width: 40vw;
+  width: 300px;
   margin-top: 40px;
   display: flex;
   flex-direction: row;
+
+  @media (min-width: 480px) {
+    max-width: 440px;
+    width: 100%;
+  }
 }
 
 .greeting__card + .greeting__card {
@@ -194,17 +236,31 @@ import Icons from './Icons.vue'
   border-radius: 20px;
   color: var(--text-color-2);
   border: var(--border);
-  width: 180px;
+  width: 80px;
   display: flex;
   flex-direction: column;
   align-items: center;
   font-size: 14px;
+
+  &:last-child {
+    width: 90px;
+  }
 
   & p {
     &:first-child {
       font-size: 20px;
       margin-bottom: 8px;
     }
+  }
+
+  @media (min-width: 480px) {
+    max-width: 130px;
+    width: 100%;
+  }
+
+  &:last-child {
+    max-width: 140px;
+    width: 100%;
   }
 }
 </style>

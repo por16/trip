@@ -4,55 +4,55 @@
     "name": "Рыбная деревня",
     "coordinates": [20.512231, 54.706152],
     "description": "",
-    "picture": "/images/place1.jpg"
+    "picture": "images/place1.jpg"
   },
   {
     "id": 2,
     "name": "Зеленоградск",
     "coordinates": [20.461059, 54.949039],
     "description": "",
-    "picture": "/images/place2.jpg"
+    "picture": "images/place2.jpg"
   },
   {
     "id": 3,
     "name": "Светлогорск",
     "coordinates": [20.163646, 54.93679],
     "description": "",
-    "picture": "/images/place3.jpg"
+    "picture": "images/place3.jpg"
   },
   {
     "id": 4,
     "name": "Верхнее озеро",
     "coordinates": [20.5164, 54.724223],
     "description": "",
-    "picture": "/images/place4.jpg"
+    "picture": "images/place4.jpg"
   },
   {
     "id": 5,
     "name": "Нижнее озеро",
     "coordinates": [20.516885, 54.715248],
     "description": "",
-    "picture": "/images/place5.jpg"
+    "picture": "images/place5.jpg"
   },
   {
     "id": 6,
     "name": "Проспект Мира",
     "coordinates": [20.485556, 54.720185],
     "description": "",
-    "picture": "/images/place6.jpg"
+    "picture": "images/place6.jpg"
   },
   {
     "id": 7,
     "name": "Улица Тельмана",
     "coordinates": [20.52402, 54.736348],
     "description": "",
-    "picture": "/images/place7.jpg"
+    "picture": "images/place7.jpg"
   },
   {
     "id": 8,
     "name": "Амалиенау",
     "coordinates": [20.469698, 54.722989],
     "description": "",
-    "picture": "/images/place8.jpg"
+    "picture": "images/place8.jpg"
   }
 ]

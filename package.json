@@ -13,7 +13,13 @@
   },
   "dependencies": {
     "@popperjs/core": "^2.11.8",
+    "@vueuse/core": "^14.3.0",
+    "axios": "^1.18.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "firebase": "^12.16.0",
     "mapgl-vue": "^1.1.0",
+    "mongoose": "^9.8.0",
     "pinia": "^3.0.4",
     "swiper": "^14.0.5",
     "vue": "^3.5.38",

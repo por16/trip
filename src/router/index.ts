@@ -4,7 +4,27 @@ const routes = [
   {
     path: '/',
     name: 'home',
-    component: () => import('@/components/MainOverlay.vue'),
+    component: () => import('@/components/Greeting.vue'),
+  },
+  {
+    path: '/calendar',
+    name: 'calendar',
+    component: () => import('@/components/Calendar.vue'),
+  },
+  {
+    path: '/activities',
+    name: 'activities',
+    component: () => import('@/components/Activities.vue'),
+  },
+  {
+    path: '/food',
+    name: 'food',
+    component: () => import('@/components/Food.vue'),
+  },
+  {
+    path: '/places',
+    name: 'places',
+    component: () => import('@/components/Places.vue'),
   },
 ]
 

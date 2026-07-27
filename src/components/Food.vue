@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, inject } from 'vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
-import { Navigation, Pagination, EffectCoverflow } from 'swiper/modules'
+import { Navigation, Pagination } from 'swiper/modules'
 import Icons from './Icons.vue'
 import 'swiper/css'
 import 'swiper/css/navigation'
@@ -32,6 +32,8 @@ const fetchFood = async () => {
   }
 }
 
+const openPhoto = inject<(photo: string) => void>('openPhoto')
+
 onMounted(() => {
   fetchFood()
 })
@@ -45,15 +47,44 @@ onMounted(() => {
     </header>
     <div class="food__header--underline"></div>
     <Swiper
-      :modules="[Navigation, Pagination, EffectCoverflow]"
-      :slides-per-view="3"
-      :space-between="0"
+      :modules="[Navigation, Pagination]"
+      :space-between="10"
       :centered-slides="true"
       :speed="800"
       :rewind="true"
       :initial-slide="2"
       navigation
       pagination
+      :breakpoints="{
+        320: {
+          slidesPerView: 1,
+          spaceBetween: 10,
+        },
+        480: {
+          slidesPerView: 1.2,
+          spaceBetween: 20,
+        },
+        768: {
+          slidesPerView: 1.7,
+          spaceBetween: 10,
+        },
+        1024: {
+          slidesPerView: 2,
+          spaceBetween: 10,
+        },
+        1440: {
+          slidesPerView: 3,
+          spaceBetween: 20,
+        },
+        1920: {
+          slidesPerView: 3.5,
+          spaceBetween: 30,
+        },
+        2400: {
+          slidesPerView: 5,
+          spaceBetween: 30,
+        },
+      }"
     >
       <SwiperSlide v-for="(slide, idx) in slides" :key="idx">
         <div class="slide-content">
@@ -67,6 +98,7 @@ onMounted(() => {
               alt="Фото ресторана или кухни"
               width="200"
               height="200"
+              @click="openPhoto?.(slide.picture)"
             />
             <div class="slide-content__description">
               <p class="slide-content__description--title">{{ slide.title }}</p>
@@ -88,18 +120,29 @@ onMounted(() => {
 
 <style lang="scss">
 .food {
-  height: 100%;
   width: 100%;
-  padding-bottom: 80px;
+  padding: 20px 16px;
+
+  @media (min-width: 480px) {
+    padding: 30px 24px;
+  }
+
+  @media (min-width: 480px) {
+    padding: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    padding: 0px 80px 60px 80px;
+  }
 }
 
 .food__header {
   font-family: 'Cormorant Garamond';
-  font-size: 40px;
+  font-size: clamp(28px, 5vw, 40px);
   color: var(--text-color-2);
   font-style: italic;
-  margin-bottom: 20px;
-  margin-left: 20px;
+  margin-bottom: 12px;
+  margin-left: 10vw;
 
   & span {
     &:first-child {
@@ -113,18 +156,49 @@ onMounted(() => {
     height: 2px;
     background: linear-gradient(90deg, #c5a882, transparent);
     border-radius: 1px;
-    margin-left: 20px;
+    margin-left: 10vw;
+  }
+
+  @media (min-width: 768px) {
+    &--underline {
+      margin-bottom: 40px;
+    }
   }
 }
 
 .swiper {
-  height: auto;
-  min-height: 560px;
   width: 100%;
-  max-width: 80vw;
-  overflow: visible;
+  max-width: 600px;
+  margin: 20px auto;
+  overflow: hidden;
   font-family: 'Inter';
-  margin: 40px 0;
+  padding-bottom: 40px;
+
+  @media (min-width: 480px) {
+    max-width: 500px;
+    box-shadow: 1px 1px 15px 3px rgba(197, 168, 130, 0.4);
+    border-radius: 20px;
+  }
+
+  @media (min-width: 768px) {
+    max-width: 700px;
+  }
+
+  @media (min-width: 1024px) {
+    max-width: 780px;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 1120px;
+  }
+
+  @media (min-width: 1920px) {
+    max-width: 1500px;
+  }
+
+  @media (min-width: 2400px) {
+    max-width: 2000px;
+  }
 }
 
 .swiper-slide {
@@ -135,14 +209,17 @@ onMounted(() => {
 
 .slide-content {
   width: 100%;
-  max-width: 380px;
-  height: 500px;
+  max-width: 360px;
   background-color: var(--color-4);
   border-radius: 20px;
   color: var(--text-color-2);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+
+  @media (min-width: 480px) {
+    height: 580px;
+  }
 }
 
 .swiper-pagination-bullet {
@@ -160,12 +237,12 @@ onMounted(() => {
 .swiper-button-next,
 .swiper-button-prev {
   color: var(--color-1);
-  width: 50px;
-  height: 50px;
+  width: 36px;
+  height: 36px;
   background-color: var(--color-3);
   border: 1px solid var(--color-1);
   border-radius: 50%;
-  padding: 16px;
+  padding: 10px;
   transition: 0.3s;
   box-shadow: 1px 1px 15px 3px rgba(197, 168, 130, 0.4);
 
@@ -173,14 +250,69 @@ onMounted(() => {
     color: var(--text-color-2);
     border-color: var(--text-color-2);
   }
+
+  @media (min-width: 480px) {
+    width: 40px;
+    height: 40px;
+  }
+
+  @media (min-width: 1440px) {
+    width: 50px;
+    height: 50px;
+    padding: 16px;
+  }
 }
 
 .swiper-button-next {
-  transform: translateX(30px);
+  transform: translate(2px, -90px);
+
+  @media (min-width: 480px) {
+    transform: translate(2px, -60px);
+  }
+
+  @media (min-width: 768px) {
+    transform: translate(-116px, 0px);
+  }
+
+  @media (min-width: 1024px) {
+    transform: translate(-164px, 0px);
+  }
+
+  @media (min-width: 1440px) {
+    transform: translate(-350px, 0px);
+  }
+
+  @media (min-width: 1920px) {
+    transform: translate(-500px, 0px);
+  }
+
+  @media (min-width: 2400px) {
+    transform: translate(-760px, 0px);
+  }
 }
 
 .swiper-button-prev {
-  transform: translateX(-30px);
+  transform: translate(-2px, -90px);
+
+  @media (min-width: 480px) {
+    transform: translate(-2px, -60px);
+  }
+
+  @media (min-width: 768px) {
+    transform: translate(114px, 0px);
+  }
+
+  @media (min-width: 1024px) {
+    transform: translate(340px, 0px);
+  }
+
+  @media (min-width: 1920px) {
+    transform: translate(500px, 0px);
+  }
+
+  @media (min-width: 2400px) {
+    transform: translate(760px, 0px);
+  }
 }
 
 .swiper-button-disabled {
@@ -197,14 +329,16 @@ onMounted(() => {
 
 .slide-content__type-pill {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 12px;
+  left: 12px;
   background-color: rgb(175, 147, 113);
-  padding: 8px;
+  padding: 6px 14px;
   color: var(--color-3);
-  border-radius: 12px;
-  font-size: 14px;
+  border-radius: 30px;
+  font-size: clamp(12px, 2vw, 14px);
   z-index: 2;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .slide-content__image {
@@ -229,12 +363,13 @@ onMounted(() => {
   &--title {
     font-weight: 500;
     font-family: 'Cormorant Garamond';
-    font-size: 26px;
+    font-size: clamp(22px, 4vw, 28px);
     margin: 20px 0;
   }
 
   &--description {
-    font-size: 14px;
+    font-size: clamp(14px, 2vw, 16px);
+    line-height: 1.6;
   }
 }
 
